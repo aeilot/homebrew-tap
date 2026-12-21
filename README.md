@@ -33,7 +33,7 @@ brew test aeilot/tap/sundancer
 
 ## Release verification
 
-The formula selects a binary archive by operating system and architecture. Homebrew checks the archive's SHA-256 before installing it. Each [upstream release](https://github.com/aeilot/sundancer/releases) includes `sundancer.rb` and `SHA256SUMS`. This tap uses the same URLs and checksums. It omits the explicit `version` line from the 1.2.0 formula because Homebrew reads the version from each URL.
+The formula selects a binary archive by operating system and architecture. Homebrew checks the archive's SHA-256 before installing it. Each [upstream release](https://github.com/aeilot/sundancer/releases) includes `sundancer.rb` and `SHA256SUMS`. This tap uses the same URLs and checksums as the 1.2.0 release. It declares each platform with Homebrew's `on_macos` and `on_linux` blocks so cross-platform checks select the same archive as a native install.
 
 Report installation problems in the [Sundancer issue tracker](https://github.com/aeilot/sundancer/issues).
 

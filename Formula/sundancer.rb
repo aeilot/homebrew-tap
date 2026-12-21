@@ -1,13 +1,7 @@
 class Sundancer < Formula
   desc "Distributed agent harness for machines you own"
   homepage "https://github.com/aeilot/sundancer"
-  platform = if OS.mac?
-    "macos-arm64"
-  elsif Hardware::CPU.arm?
-    "linux-arm64"
-  else
-    "linux-x86_64"
-  end
+  platform = on_linux { on_arch_conditional(arm: "linux-arm64", intel: "linux-x86_64") } || "macos-arm64"
   url "https://github.com/aeilot/sundancer/releases/download/v1.2.0/sundancer-1.2.0-#{platform}.tar.gz"
   sha256({
     "macos-arm64"  => "7a2e253423341a7472d7432d51a88434426b8b2f1ba75bd14fdcb8e9621824a3",
