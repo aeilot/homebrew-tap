@@ -19,7 +19,7 @@ prefix="$(brew --prefix aeilot/tap/sundancer)"
 python3 -B "$prefix/share/sundancer/examples/agent.py" "$prefix/bin/sundancer"
 ```
 
-Expect `2 verified results, 0 model calls.` Run `sundancer` to open your own workspace. See the [quick start](https://github.com/aeilot/sundancer/blob/main/docs/quick-start.md) or [中文终端指南](https://github.com/aeilot/sundancer/blob/main/docs/tui.md).
+Expect `2 verified results, 0 model calls.` Run `sundancer` to open your own workspace. Enter `/setup` to check Codex and Claude Code, review an installation or sign-in, and choose a default agent. See the [quick start](https://github.com/aeilot/sundancer/blob/main/docs/quick-start.md) or [中文终端指南](https://github.com/aeilot/sundancer/blob/main/docs/tui.md).
 
 ## Upgrade
 
@@ -33,7 +33,7 @@ brew test aeilot/tap/sundancer
 
 ## Release verification
 
-The formula selects a binary archive by operating system and architecture. Homebrew checks the archive's SHA-256 before installing it. Each [upstream release](https://github.com/aeilot/sundancer/releases) includes `sundancer.rb` and `SHA256SUMS`. This tap uses the same URLs and checksums as the 1.2.0 release. It declares each platform with Homebrew's `on_macos` and `on_linux` blocks so cross-platform checks select the same archive as a native install.
+The formula selects a binary archive by operating system and architecture. Homebrew checks the archive's SHA-256 before installing it. Each [upstream release](https://github.com/aeilot/sundancer/releases) includes `sundancer.rb` and `SHA256SUMS`. The formula in this tap matches [the formula published with v1.3.0](https://github.com/aeilot/sundancer/releases/download/v1.3.0/sundancer.rb).
 
 Report installation problems in the [Sundancer issue tracker](https://github.com/aeilot/sundancer/issues).
 
