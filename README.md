@@ -21,15 +21,16 @@ python3 -B "$prefix/share/sundancer/examples/agent.py" "$prefix/bin/sundancer"
 
 Expect `2 verified results, 0 model calls.` Run `sundancer` to open your own workspace. Use `/pair` on two nearby machines to connect them. Start in Chat and use **Shift+Tab** to select Plan. Discuss a goal in `/chat ci`, inspect the proposed targets and review each permission separately.
 
-- Open `/setup` to check Codex and Claude Code. Use `/model` for a saved choice or `@` for a single message. See [agent selection](https://github.com/aeilot/sundancer/blob/v1.5.0/docs/pilot.md) for Gemini CLI and OpenCode.
-- Use [the CI and GPU examples](https://github.com/aeilot/sundancer/blob/v1.5.0/docs/daily.md) with the files in `$prefix/share/sundancer/examples`. Check the device and snapshot in the preview before starting.
-- Reopen `/tracking` for active tasks and approvals. The [recovery guide](https://github.com/aeilot/sundancer/blob/v1.5.0/docs/troubleshooting.md) explains how to retrieve existing results after a local copy failed.
+- Open `/setup` to check Codex and Claude Code. Use `/model` for a saved choice or `@` for a single message. See [agent selection](https://github.com/aeilot/sundancer/blob/v1.6.0/docs/pilot.md) for Gemini CLI and OpenCode.
+- Run `sundancer init` and `sundancer ci --preview` in a supported project. Inspect the file list and target devices before sharing. See [project CI](https://github.com/aeilot/sundancer/blob/v1.6.0/docs/projects.md) and [pipeline inputs](https://github.com/aeilot/sundancer/blob/v1.6.0/docs/pipeline-inputs.md).
+- Use [the CI and GPU examples](https://github.com/aeilot/sundancer/blob/v1.6.0/docs/daily.md) with the files in `$prefix/share/sundancer/examples`. Check the device and snapshot in the preview before starting.
+- Reopen `/tracking` for active tasks and approvals. The [recovery guide](https://github.com/aeilot/sundancer/blob/v1.6.0/docs/troubleshooting.md) explains how to retrieve existing results after a local copy failed.
 
-See the [quick start](https://github.com/aeilot/sundancer/blob/v1.5.0/docs/quick-start.md) or [中文介绍](https://github.com/aeilot/sundancer/blob/v1.5.0/README.zh-CN.md).
+See the [quick start](https://github.com/aeilot/sundancer/blob/v1.6.0/docs/quick-start.md) or [中文介绍](https://github.com/aeilot/sundancer/blob/v1.6.0/README.zh-CN.md).
 
 ## Upgrade
 
-Allow active work to finish, stop workers and controllers and back up each workspace. Use the same release across your devices. See the [1.4 upgrade guide](https://github.com/aeilot/sundancer/blob/v1.5.0/docs/distribution.md#upgrade-from-14) before reopening an older workspace. Opening existing data can migrate the worker ledger and run history. Older executables cannot use the new schemas.
+Allow active work to finish, stop workers and controllers and back up each workspace. Use the same release across your devices. See the [1.5 upgrade guide](https://github.com/aeilot/sundancer/blob/v1.6.0/docs/distribution.md#upgrade-from-15) before reopening an older workspace. Opening existing data upgrades the worker ledger to schema 12. Earlier versions cannot read the upgraded ledger.
 
 ```sh
 brew update
@@ -43,7 +44,7 @@ Run `sundancer node status` with your usual `SUNDANCER_HOME`. If an older manage
 
 ## Release verification
 
-The formula selects a binary archive by operating system and architecture. Homebrew checks the archive's SHA-256 before installing it. Each [upstream release](https://github.com/aeilot/sundancer/releases) includes `sundancer.rb` and `SHA256SUMS`. The formula in this tap matches [the formula published with v1.5.0](https://github.com/aeilot/sundancer/releases/download/v1.5.0/sundancer.rb).
+The formula selects a binary archive by operating system and architecture. Homebrew checks the archive's SHA-256 before installing it. Each [upstream release](https://github.com/aeilot/sundancer/releases) includes `sundancer.rb` and `SHA256SUMS`. The formula in this tap matches [the formula published with v1.6.0](https://github.com/aeilot/sundancer/releases/download/v1.6.0/sundancer.rb).
 
 Report installation problems in the [Sundancer issue tracker](https://github.com/aeilot/sundancer/issues).
 
