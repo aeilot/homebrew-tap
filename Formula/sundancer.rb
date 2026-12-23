@@ -2,11 +2,11 @@ class Sundancer < Formula
   desc "Distributed agent harness for machines you own"
   homepage "https://github.com/aeilot/sundancer"
   platform = on_linux { on_arch_conditional(arm: "linux-arm64", intel: "linux-x86_64") } || "macos-arm64"
-  url "https://github.com/aeilot/sundancer/releases/download/v1.6.0/sundancer-1.6.0-#{platform}.tar.gz"
+  url "https://github.com/aeilot/sundancer/releases/download/v1.7.0/sundancer-1.7.0-#{platform}.tar.gz"
   sha256({
-    "macos-arm64"  => "eddd4f4374a2762ab81c3a64f8c23df17f424f5312022d25f3cf6d4803ce4b6d",
-    "linux-arm64"  => "832b7fe11f23ddecfef49246b9647b6683a1afc5cd8fc6d958543e9a3b4ab081",
-    "linux-x86_64" => "54239a1410176ad522ff0ac8756b9b8b02583fc06e144cf5d8a2625566aab3db",
+    "macos-arm64"  => "5f84cdda59aba4cd962371916117262aaff5150c3a18e5a6beaaa3dcfece5468",
+    "linux-arm64"  => "d9223cac8564533d25dcc606b4c4cd138ab49bc2fbe3923015df67f7244013ab",
+    "linux-x86_64" => "24e0c51c73b3f0e1f90d2ac7d4b14710ab6974a67be34d2c8b00e152492b2db1",
   }.fetch(platform))
   license "MIT"
 
