@@ -16,21 +16,23 @@ The following demo uses Python 3.9 or later, two temporary workers on loopback a
 
 ```sh
 prefix="$(brew --prefix aeilot/tap/sundancer)"
-python3 -B "$prefix/share/sundancer/examples/agent.py" "$prefix/bin/sundancer"
+python3 -B "$prefix/share/sundancer/examples/cluster.py" "$prefix/bin/sundancer"
 ```
 
-Expect `2 verified results, 0 model calls.` Run `sundancer` to open your own workspace. Use `/pair` on two nearby machines to connect them. Start in Chat and use **Shift+Tab** to select Plan. Discuss a goal in `/chat ci`, inspect the proposed targets and review each permission separately.
+Expect `8 verified results`, `8 attempts` and `0 model calls`. The first client submits the batch and exits. A second read-only session collects the results. To keep dispatching after the submitting machine goes offline, configure a [replicated mission](https://github.com/aeilot/sundancer/blob/v2.0.0/docs/cluster.md) before submitting and keep a majority of voters online.
 
-- Open `/setup` to check Codex and Claude Code. Use `/model` for a saved choice or `@` for a single message. See [agent selection](https://github.com/aeilot/sundancer/blob/v1.6.0/docs/pilot.md) for Gemini CLI and OpenCode.
-- Run `sundancer init` and `sundancer ci --preview` in a supported project. Inspect the file list and target devices before sharing. See [project CI](https://github.com/aeilot/sundancer/blob/v1.6.0/docs/projects.md) and [pipeline inputs](https://github.com/aeilot/sundancer/blob/v1.6.0/docs/pipeline-inputs.md).
-- Use [the CI and GPU examples](https://github.com/aeilot/sundancer/blob/v1.6.0/docs/daily.md) with the files in `$prefix/share/sundancer/examples`. Check the device and snapshot in the preview before starting.
-- Reopen `/tracking` for active tasks and approvals. The [recovery guide](https://github.com/aeilot/sundancer/blob/v1.6.0/docs/troubleshooting.md) explains how to retrieve existing results after a local copy failed.
+Run `sundancer` to open your own workspace. Use `/pair` on two nearby machines to connect them. Start in Chat and use **Shift+Tab** to select Plan. Discuss a goal in `/chat ci`, inspect the proposed targets and review each permission separately.
 
-See the [quick start](https://github.com/aeilot/sundancer/blob/v1.6.0/docs/quick-start.md) or [中文介绍](https://github.com/aeilot/sundancer/blob/v1.6.0/README.zh-CN.md).
+- Open `/setup` to check Codex and Claude Code. Use `/model` for a saved choice or `@` for a single message. See [agent selection](https://github.com/aeilot/sundancer/blob/v2.0.0/docs/pilot.md) for Gemini CLI and OpenCode.
+- Run `sundancer init` and `sundancer ci --preview` in a supported project. Inspect the file list and target devices before sharing. See [project CI](https://github.com/aeilot/sundancer/blob/v2.0.0/docs/projects.md) and [pipeline inputs](https://github.com/aeilot/sundancer/blob/v2.0.0/docs/pipeline-inputs.md).
+- Use [the CI and GPU examples](https://github.com/aeilot/sundancer/blob/v2.0.0/docs/daily.md) with the files in `$prefix/share/sundancer/examples`. Check the device and snapshot in the preview before starting.
+- Reopen `/tracking` for active tasks and approvals. The [recovery guide](https://github.com/aeilot/sundancer/blob/v2.0.0/docs/troubleshooting.md) explains how to retrieve existing results after a local copy failed.
+
+See the [quick start](https://github.com/aeilot/sundancer/blob/v2.0.0/docs/quick-start.md) or [中文介绍](https://github.com/aeilot/sundancer/blob/v2.0.0/README.zh-CN.md).
 
 ## Upgrade
 
-Allow active work to finish, stop workers and controllers and back up each workspace. Use the same release across your devices. See the [1.5 upgrade guide](https://github.com/aeilot/sundancer/blob/v1.6.0/docs/distribution.md#upgrade-from-15) before reopening an older workspace. Opening existing data upgrades the worker ledger to schema 12. Earlier versions cannot read the upgraded ledger.
+Finish active work, stop controllers, workers and MCP clients, and back up each complete workspace with its SQLite sidecars. Check the [2.0 migration and recovery guide](https://github.com/aeilot/sundancer/blob/v2.0.0/docs/distribution.md#upgrade-from-174) before upgrading. Update participating workers and voters before using replicated queues. Version 1.7.4 cannot open a mission once a 2.0 cluster entry or snapshot has reached it. Restore matching backups offline and reconcile later attempts, revocations and spent grants before reconnecting.
 
 ```sh
 brew update
@@ -44,7 +46,7 @@ Run `sundancer node status` with your usual `SUNDANCER_HOME`. If an older manage
 
 ## Release verification
 
-The formula selects a binary archive by operating system and architecture. Homebrew checks the archive's SHA-256 before installing it. Each [upstream release](https://github.com/aeilot/sundancer/releases) includes `sundancer.rb` and `SHA256SUMS`. The formula in this tap matches [the formula published with v1.6.0](https://github.com/aeilot/sundancer/releases/download/v1.6.0/sundancer.rb).
+The formula selects a binary archive by operating system and architecture. Homebrew checks the archive's SHA-256 before installing it. Each [upstream release](https://github.com/aeilot/sundancer/releases) includes `sundancer.rb` and `SHA256SUMS`. The formula in this tap matches [the formula published with v2.0.0](https://github.com/aeilot/sundancer/releases/download/v2.0.0/sundancer.rb).
 
 Report installation problems in the [Sundancer issue tracker](https://github.com/aeilot/sundancer/issues).
 
